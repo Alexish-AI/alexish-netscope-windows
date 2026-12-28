@@ -2,7 +2,7 @@
 
 [Русский](README.md) · **English** · [Alexish AI](https://github.com/Alexish-AI)
 
-**[Download for Windows · ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/Alexish-NetScope-0.2.0-Windows.zip)** · [Release 0.2.0](https://github.com/Alexish-AI/alexish-netscope-windows/releases/tag/v0.2.0) · [SHA-256](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/SHA256SUMS.txt) · [Discussions](https://github.com/Alexish-AI/alexish-netscope-windows/discussions)
+**[Download 0.3.0 for Windows · ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/Alexish-NetScope-0.3.0-Windows.zip)** · [Release 0.3.0](https://github.com/Alexish-AI/alexish-netscope-windows/releases/tag/v0.3.0) · [SHA-256](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/SHA256SUMS.txt) · [Discussions](https://github.com/Alexish-AI/alexish-netscope-windows/discussions)
 
 NetScope puts an Internet meter and an optional VPN meter in the Windows tray. Open the strip charts to see when latency rose, how busy each connection was and how long recovery took. With VPN monitoring turned off, you get a single meter and three charts.
 
@@ -10,32 +10,41 @@ NetScope puts an Internet meter and an optional VPN meter in the Windows tray. O
 
 *The screenshots use simulated data. A fresh installation starts recording when you run it.*
 
+## 11 languages in version 0.3.0
+
+Choose **Interface language** in Settings to switch the panel, tray menu, tooltips, settings, journal and help without restarting. On first launch, NetScope uses your Windows display language and falls back to English if needed.
+
+Choose from English, Russian, German, French, Spanish, Brazilian Portuguese, Simplified Chinese, Japanese, Arabic, Hindi and Bengali.
+
+- Press **F1** on the panel or in Settings for help. You can also open **QuickStart.html** from the ZIP before running NetScope. All translations work offline.
+- Press **Ctrl+J** on the panel and choose **Report language** in the journal. You can keep your interface in one language and copy or save an HTML or TXT report in another.
+
 ## Getting started
 
-**Windows 10 or 11 · .NET Framework 4.8 · Russian interface**. The app runs without an installer or administrator privileges. The executable is unsigned.
+**Windows 10 or 11 · .NET Framework 4.8 · 11 languages**. The app runs without an installer or administrator privileges. The executable is unsigned.
 
-1. Download `Alexish-NetScope-0.2.0-Windows.zip`. In PowerShell, open the download folder and run `Get-FileHash .\Alexish-NetScope-0.2.0-Windows.zip -Algorithm SHA256`. Compare the result with the [published checksum](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/SHA256SUMS.txt).
-2. If you have an older version running, right-click its tray icon and choose **Выход** (Exit). Extract the ZIP to a new folder and run `Alexish-NetScope.exe`. Existing recordings are preserved.
-3. Choose your Internet adapter. Enable **Отслеживать VPN** (Monitor VPN) if your VPN has its own network adapter. A browser proxy without an adapter cannot be monitored separately.
-4. Set the download rate for five green bars on each meter. Each chart has its own scale. Review **Пинг** (Latency) and **Замеры канала** (Bandwidth checks), then click **Запустить** (Start).
+1. Download `Alexish-NetScope-0.3.0-Windows.zip`. In PowerShell, open the download folder and run `Get-FileHash .\Alexish-NetScope-0.3.0-Windows.zip -Algorithm SHA256`. Compare the result with the [published checksum](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/SHA256SUMS.txt).
+2. If you have an older version running, right-click its tray icon and choose **Exit**. Extract the ZIP to a new folder and run `Alexish-NetScope.exe`. When you upgrade from 0.2.0, NetScope keeps your recordings, imports the last seven days of events and leaves the original journal intact.
+3. Choose your Internet adapter. Enable **Monitor VPN** if your VPN has its own network adapter. A browser proxy without an adapter cannot be monitored separately.
+4. Set the download rate for five green bars on each meter. Each chart has its own scale. Review **Ping** and **Bandwidth tests**, then click **Start**.
 
-> **External checks are on by default.** Direct probes use the physical IPv4 adapter even when VPN monitoring is enabled. Test servers see the source address. For passive monitoring, turn off both **Проверять пинг** and **Проверять ширину канала в простое** in their respective tabs before starting.
+> **External checks are on by default.** Direct probes use the physical IPv4 adapter even when VPN monitoring is enabled. Test servers see the source address. For passive monitoring, turn off both **Check latency** and **Test bandwidth when idle** in their respective tabs before starting.
 
 ## Reading the charts
 
 | Chart | Reading |
 | --- | --- |
-| Ширина канала · Download bandwidth | **Порог** is the initial reference. **Оценка** is a lower bound observed during actual use. Both carry an ≈ sign. **Замер** is the result of the last short HTTPS download. |
-| Трафик · Traffic | Blue shows downloads and red shows uploads. The label under each chart identifies its data source. |
-| Пинг · Latency | HTTPS response time or TCP connection time on port 443. The target and method affect results, which can differ from ICMP and speed tests. |
+| Bandwidth | **TARGET** is the initial reference. **ESTIMATE** is a lower bound observed during actual use. Both carry an ≈ sign. **TEST** is the result of the last short HTTPS download. |
+| Traffic | Blue shows downloads and red shows uploads. The label under each chart identifies its data source. |
+| Ping | HTTPS response time or TCP connection time on port 443. The target and method affect results, which can differ from ICMP and speed tests. |
 
-Hover over the tray icon for details and the time of the last measurement. Click to show or hide the panel. Recording continues while the panel is hidden. Pin the window, scroll through history or step one second at a time with the arrow keys. Press **Home** to return to live data. Adjust both bandwidth pens from 1 to 5 pixels under **Панель**.
+Hover over the tray icon for details and the time of the last measurement. Click to show or hide the panel. Recording continues while the panel is hidden. Pin the window, scroll through history or step one second at a time with the arrow keys. Press **Home** to return to live data. Adjust both bandwidth pens from 1 to 5 pixels under **Panel**.
 
 **Traffic accounting.** For Happ, NetScope reads local Xray counters at `127.0.0.1:11111` by default. The left chart shows `direct` and the right chart shows `proxy`. Only traffic routed through Happ is included. Missing counters leave gaps. With other VPNs the physical adapter total on the left can already include the VPN traffic shown on the right. Do not add these readings.
 
 ## Investigating an interruption
 
-Press **Ctrl+J** on the panel or choose **Журнал событий** (Event journal) from the tray menu. Select an event to inspect both connections at the time. Double-click to open the corresponding second on the charts.
+Press **Ctrl+J** on the panel or choose **Event journal** from the tray menu. Select an event to inspect both connections at the time. Double-click to open the corresponding second on the charts.
 
 ![Example VPN interruption and recovery in the event journal](docs/journal.png)
 
@@ -53,4 +62,4 @@ The journal keeps up to 2,000 events for seven days. Copy a report or save the l
 
 [Discussions and ideas](https://github.com/Alexish-AI/alexish-netscope-windows/discussions) · [Report a bug](https://github.com/Alexish-AI/alexish-netscope-windows/issues/new) · [contact@alexish.ru](mailto:contact@alexish.ru)
 
-This repository distributes Windows builds and documentation. GitHub’s automatic *Source code* archives contain the documentation and screenshots. Use the [Windows ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/Alexish-NetScope-0.2.0-Windows.zip) to get the app.
+This repository distributes Windows builds and documentation. GitHub’s automatic *Source code* archives contain the documentation and screenshots. Use the [Windows ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/Alexish-NetScope-0.3.0-Windows.zip) to get the app.

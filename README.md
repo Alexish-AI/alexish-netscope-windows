@@ -2,7 +2,7 @@
 
 **Русский** · [English](README.en.md) · [Alexish AI](https://github.com/Alexish-AI)
 
-**[Скачать для Windows · ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/Alexish-NetScope-0.2.0-Windows.zip)** · [Выпуск 0.2.0](https://github.com/Alexish-AI/alexish-netscope-windows/releases/tag/v0.2.0) · [SHA-256](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/SHA256SUMS.txt) · [Обсуждения](https://github.com/Alexish-AI/alexish-netscope-windows/discussions)
+**[Скачать 0.3.0 для Windows · ZIP](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/Alexish-NetScope-0.3.0-Windows.zip)** · [Выпуск 0.3.0](https://github.com/Alexish-AI/alexish-netscope-windows/releases/tag/v0.3.0) · [SHA-256](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/SHA256SUMS.txt) · [Обсуждения](https://github.com/Alexish-AI/alexish-netscope-windows/discussions)
 
 NetScope показывает состояние интернета и VPN в системном трее. Откройте панель, чтобы увидеть на одной ленте, когда вырос пинг, чем в это время был занят канал и как быстро восстановилась связь. Если VPN не нужен, оставьте один столбик и три самописца.
 
@@ -10,12 +10,21 @@ NetScope показывает состояние интернета и VPN в с
 
 *На снимках показана тестовая запись. На новом компьютере лента начинается с момента запуска.*
 
+## 11 языков в версии 0.3.0
+
+В настройках выберите **Язык интерфейса**. Панель, меню в трее, подсказки, настройки, журнал и справка переключатся без перезапуска. При первом запуске NetScope использует язык Windows. Если его нет в списке, откроется английский интерфейс.
+
+Доступны русский, английский, немецкий, французский, испанский, португальский (Бразилия), китайский (упрощённый), японский, арабский, хинди и бенгальский.
+
+- **F1** на панели или в настройках открывает справку. Руководство **QuickStart.html** из ZIP можно открыть и без запуска программы. Все переводы работают без интернета.
+- **Ctrl+J** на панели открывает журнал. В списке **Язык отчёта** можно выбрать, например, английский для техподдержки, оставив интерфейс русским. Выбор действует при копировании и сохранении в HTML и TXT.
+
 ## Первый запуск
 
-**Windows 10 или 11 · .NET Framework 4.8 · русский интерфейс**. Установка и права администратора не нужны. EXE без цифровой подписи.
+**Windows 10 или 11 · .NET Framework 4.8 · 11 языков**. Установка и права администратора не нужны. EXE без цифровой подписи.
 
-1. Скачайте `Alexish-NetScope-0.2.0-Windows.zip`. В PowerShell из папки загрузки выполните `Get-FileHash .\Alexish-NetScope-0.2.0-Windows.zip -Algorithm SHA256`. Сравните результат с [контрольной суммой](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/SHA256SUMS.txt).
-2. Если запущена старая версия, выберите «Выход» в меню значка в трее. Распакуйте ZIP в новую папку и откройте `Alexish-NetScope.exe`. При обновлении ранее записанные ленты сохраняются.
+1. Скачайте `Alexish-NetScope-0.3.0-Windows.zip`. В PowerShell из папки загрузки выполните `Get-FileHash .\Alexish-NetScope-0.3.0-Windows.zip -Algorithm SHA256`. Сравните результат с [контрольной суммой](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/SHA256SUMS.txt).
+2. Если запущена старая версия, выберите «Выход» в меню значка в трее. Распакуйте ZIP в новую папку и откройте `Alexish-NetScope.exe`. При обновлении с 0.2.0 сохранятся ленты и события за последние семь суток. Исходный журнал останется на диске.
 3. Выберите адаптер интернета. Если у VPN есть свой сетевой адаптер, включите «Отслеживать VPN» и выберите его. Браузерный прокси без адаптера отдельно не отображается.
 4. Задайте скорость для пяти зелёных сегментов каждого столбика. Пределы шкал самописцев настраиваются отдельно. Проверьте параметры на вкладках «Пинг» и «Замеры канала», затем нажмите «Запустить».
 
@@ -53,4 +62,4 @@ NetScope показывает состояние интернета и VPN в с
 
 [Обсуждения и предложения](https://github.com/Alexish-AI/alexish-netscope-windows/discussions) · [Сообщить об ошибке](https://github.com/Alexish-AI/alexish-netscope-windows/issues/new) · [contact@alexish.ru](mailto:contact@alexish.ru)
 
-В этом репозитории опубликованы готовые сборки и документация. Архивы GitHub с пометкой *Source code* содержат документацию и снимки экрана. Программа находится в [ZIP для Windows](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.2.0/Alexish-NetScope-0.2.0-Windows.zip).
+В этом репозитории опубликованы готовые сборки и документация. Архивы GitHub с пометкой *Source code* содержат документацию и снимки экрана. Программа находится в [ZIP для Windows](https://github.com/Alexish-AI/alexish-netscope-windows/releases/download/v0.3.0/Alexish-NetScope-0.3.0-Windows.zip).
